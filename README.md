@@ -1,15 +1,20 @@
-# NEP-NSS-Emergency-portal
-I've built the NEP (NSS Emergency Portal) with a modern Clean Minimalism design aesthetic. The platform is a fully functional full-stack application integrated with Firebase for secure authentication and real-time data management.
+<div align="center">
+<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+</div>
 
-Key Features Implemented:
+# Run and deploy your AI Studio app
 
-01. Minimalist Dashboard: A structured grid layout featuring a live operations map mockup, nearby volunteer widgets, and quick-access authority contacts.
-Volunteer Network: Secure registration for NSS volunteers with specialization tracking (First Aid, Disaster Response, etc.) and a discovery interface to find nearby help.
+This contains everything you need to run your app locally.
 
-02. Emergency Reporting: A high-priority SOS reporting system that captures incident type, location, and description, notifying the volunteer network immediately.
-   
-03. Resource Center: Integrated pages for NSS Opportunities, Local Authorities (Police, Fire, Medical), FAQs, and Features to guide both citizens and volunteers.
-   
-4. Robust Security: Hardened Firestore rules ensure that sensitive profile data and emergency reports are protected, with strict role-based access control (RBAC) for Volunteers vs. Citizens.
-  
-5. Responsive Design: A sleek, mobile-optimized interface that adheres to the latest design trends with intentional typography, subtle spacing, and a performance-focused layout.
+View your app in AI Studio: https://ai.studio/apps/58242c66-c3dc-4c6c-abaf-aa4f5dee6e99
+
+## Run Locally
+
+**Prerequisites:**  Node.js
+
+
+1. Install dependencies:
+   `npm install`
+2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
+3. Run the app:
+   `npm run dev`

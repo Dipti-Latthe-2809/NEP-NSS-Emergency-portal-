@@ -1,0 +1,83 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "Stores profile information for citizens and volunteers",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "displayName": { "type": "string" },
+        "role": { "type": "string", "enum": ["volunteer", "citizen", "authority"] },
+        "phone": { "type": "string" },
+        "nssId": { "type": "string" },
+        "skills": { "type": "array", "items": { "type": "string" } },
+        "isAvailable": { "type": "boolean" },
+        "createdAt": { "type": "number" },
+        "location": {
+          "type": "object",
+          "properties": {
+            "lat": { "type": "number" },
+            "lng": { "type": "number" },
+            "address": { "type": "string" }
+          }
+        }
+      },
+      "required": ["uid", "email", "displayName", "role", "createdAt"]
+    },
+    "EmergencyReport": {
+      "title": "Emergency Report",
+      "description": "Detailed report of an emergency incident",
+      "type": "object",
+      "properties": {
+        "reporterUid": { "type": "string" },
+        "reporterName": { "type": "string" },
+        "reporterPhone": { "type": "string" },
+        "type": { "type": "string", "enum": ["medical", "fire", "accident", "disaster", "other"] },
+        "description": { "type": "string" },
+        "location": {
+          "type": "object",
+          "properties": {
+            "lat": { "type": "number" },
+            "lng": { "type": "number" },
+            "address": { "type": "string" }
+          }
+        },
+        "status": { "type": "string", "enum": ["pending", "responding", "resolved"] },
+        "responders": { "type": "array", "items": { "type": "string" } },
+        "createdAt": { "type": "number" },
+        "updatedAt": { "type": "number" }
+      },
+      "required": ["reporterUid", "type", "description", "location", "status", "createdAt"]
+    },
+    "Opportunity": {
+      "title": "Volunteer Opportunity",
+      "description": "NSS events and volunteering openings",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "location": { "type": "string" },
+        "date": { "type": "number" },
+        "type": { "type": "string" },
+        "nssUnit": { "type": "string" },
+        "createdAt": { "type": "number" }
+      },
+      "required": ["title", "description", "location", "date", "type", "nssUnit", "createdAt"]
+    }
+  },
+  "firestore": {
+    "profiles/{uid}": {
+      "schema": "UserProfile",
+      "description": "Collection of user profiles"
+    },
+    "emergencies/{reportId}": {
+      "schema": "EmergencyReport",
+      "description": "Collection of emergency reports"
+    },
+    "opportunities/{oppId}": {
+      "schema": "Opportunity",
+      "description": "Collection of NSS opportunities"
+    }
+  }
+}

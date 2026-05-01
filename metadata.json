@@ -1,0 +1,8 @@
+{
+  "name": "NEP - NSS Emergency Portal",
+  "description": "NSS Emergency Portal (NEP) for volunteer registration, emergency reporting, and connecting with local authorities.",
+  "requestFramePermissions": [
+    "geolocation"
+  ],
+  "majorCapabilities": []
+}
